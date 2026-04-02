@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HKB 香港健康促進平台 | 全民365健康線上運動會</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#1677ff;--navy-dark:#0958d9;--green:#27c96a;--green-dark:#1db858;--teal:#36cfc9;--light-bg:#f0f7ff;--text-dark:#0d1b2e;--text-mid:#5b7a9d;--text-light:#9db8d4;--border:#d6e8ff;--shadow:0 4px 24px rgba(22,119,255,.10);--shadow-lg:0 8px 40px rgba(22,119,255,.18);}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Noto Sans TC',sans-serif;color:var(--text-dark);background:#fff;}
+/* NAV */
+nav{position:sticky;top:0;z-index:100;background:#0958d9;height:60px;}
+.nav-inner{max-width:1100px;margin:0 auto;padding:0 48px;height:100%;display:flex;align-items:center;justify-content:space-between;}
+.nav-logo{display:flex;align-items:center;gap:10px;text-decoration:none;}
+.nav-logo img{width:32px;height:32px;border-radius:8px;object-fit:contain;display:block;}
+.nav-logo-text strong{font-size:15px;font-weight:700;color:#fff;display:block;}
+.nav-logo-text span{font-size:11px;color:#bde0ff;}
+.nav-links{display:flex;align-items:center;gap:4px;}
+.nav-links a{color:#d8eeff;font-size:13.5px;text-decoration:none;padding:6px 14px;border-radius:6px;transition:all .2s;}
+.nav-links a:hover{color:#fff;background:rgba(255,255,255,.08);}
+.nav-links a.active{color:#fff;background:rgba(255,255,255,.12);font-weight:500;}
+/* HERO */
+.hero{background:linear-gradient(135deg,#0958d9 0%,#1677ff 60%,#40a9ff 100%);position:relative;overflow:hidden;padding:80px 0 60px;min-height:500px;}
+.hero-inner{max-width:1100px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;padding:0 48px;gap:48px;}
+.hero::after{content:'';position:absolute;right:0;bottom:0;width:50%;height:100%;background:linear-gradient(135deg,transparent 42%,var(--light-bg) 42%);pointer-events:none;}
+.hero-left{position:relative;z-index:2;max-width:520px;}
+.hero-label{font-size:12px;color:#bde0ff;font-weight:600;letter-spacing:.1em;margin-bottom:14px;text-transform:uppercase;}
+.hero-title{font-size:44px;font-weight:700;color:#fff;line-height:1.15;margin-bottom:18px;}
+.hero-title span{color:var(--green);}
+.hero-desc{font-size:15px;color:#d0ecff;line-height:1.85;margin-bottom:28px;max-width:420px;}
+.hero-tags{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:32px;}
+.hero-tag{font-size:12px;color:#d0ecff;border:1px solid rgba(200,230,255,.45);padding:5px 14px;border-radius:20px;}
+.hero-btns{display:flex;gap:14px;flex-wrap:wrap;}
+.btn-primary{display:inline-flex;align-items:center;gap:8px;background:var(--green);color:#fff;padding:12px 26px;border-radius:8px;font-size:14px;font-weight:600;text-decoration:none;transition:background .2s;}
+.btn-primary:hover{background:var(--green-dark);}
+.btn-ghost{display:inline-flex;align-items:center;gap:8px;border:1.5px solid rgba(255,255,255,.25);color:#c8dae8;padding:12px 26px;border-radius:8px;font-size:14px;text-decoration:none;transition:all .2s;}
+.btn-ghost:hover{border-color:rgba(255,255,255,.5);color:#fff;}
+/* HERO CARD */
+.hero-right{position:relative;z-index:2;}
+.hero-card{background:#fff;border-radius:16px;box-shadow:var(--shadow-lg);padding:24px;max-width:380px;margin-left:auto;}
+.card-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;}
+.card-live{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--green-dark);font-weight:600;}
+.card-live::before{content:'';width:7px;height:7px;border-radius:50%;background:var(--green);display:block;}
+.card-title-sm{font-size:12px;color:var(--text-light);}
+.card-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px;}
+.card-stat{background:var(--light-bg);border-radius:10px;padding:14px 16px;}
+.card-stat-num{font-size:22px;font-weight:700;color:var(--navy);}
+.card-stat-bar{height:3px;background:var(--border);border-radius:3px;margin:8px 0 6px;}
+.card-stat-bar span{display:block;height:100%;background:var(--teal);border-radius:3px;width:70%;}
+.card-stat-label{font-size:11px;color:var(--text-light);}
+.card-tags{display:flex;flex-direction:column;gap:8px;}
+.card-tag-row{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--text-mid);}
+.card-tag-row::before{content:'●';color:var(--teal);font-size:8px;}
+.card-badge{margin-top:12px;background:rgba(26,58,92,.04);border:1px solid var(--border);border-radius:8px;padding:10px 14px;font-size:12px;color:var(--text-mid);line-height:1.6;}
+.card-badge strong{color:var(--navy);}
+/* SECTION */
+section{padding:80px 48px;}
+.section-label{text-align:center;font-size:13px;color:var(--green-dark);font-weight:600;letter-spacing:.08em;margin-bottom:12px;}
+.section-title{text-align:center;font-size:34px;font-weight:700;color:var(--navy);margin-bottom:14px;line-height:1.3;}
+.section-desc{text-align:center;font-size:15px;color:var(--text-mid);max-width:560px;margin:0 auto 56px;line-height:1.8;}
+/* VALUES */
+.values-bg{background:var(--light-bg);}
+.values-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;max-width:1100px;margin:0 auto 40px;}
+.value-card{background:#fff;border-radius:14px;border:1px solid var(--border);padding:28px 24px;box-shadow:var(--shadow);}
+.value-icon{font-size:28px;margin-bottom:14px;}
+.value-card h3{font-size:15px;font-weight:700;color:var(--navy);margin-bottom:8px;}
+.value-card p{font-size:13px;color:var(--text-mid);line-height:1.7;}
+.platform-tags{display:flex;justify-content:center;flex-wrap:wrap;gap:14px;max-width:700px;margin:0 auto;}
+.platform-tag{font-size:13px;color:var(--text-mid);background:#fff;border:1px solid var(--border);padding:8px 20px;border-radius:20px;box-shadow:var(--shadow);}
+/* WHY */
+.why-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;max-width:1100px;margin:0 auto;}
+.why-card{border-radius:16px;border:1px solid var(--border);padding:28px;box-shadow:var(--shadow);transition:transform .2s,box-shadow .2s;}
+.why-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg);}
+.why-num{font-size:11px;color:var(--text-light);font-weight:600;letter-spacing:.1em;margin-bottom:12px;}
+.why-card h3{font-size:17px;font-weight:700;color:var(--navy);margin-bottom:12px;}
+.why-card p{font-size:13.5px;color:var(--text-mid);line-height:1.75;}
+.why-card ul{list-style:none;margin-top:12px;}
+.why-card ul li{font-size:13px;color:var(--text-mid);padding:4px 0;display:flex;align-items:flex-start;gap:8px;line-height:1.6;}
+.why-card ul li::before{content:'·';color:var(--teal);font-weight:700;flex-shrink:0;}
+/* HEALTH DATA */
+.health-bg{background:var(--light-bg);}
+.health-grid{display:grid;grid-template-columns:1fr 1fr;gap:32px;max-width:900px;margin:0 auto;}
+.health-card{background:#fff;border-radius:16px;border:1px solid var(--border);padding:32px;box-shadow:var(--shadow);}
+.health-card h3{font-size:17px;font-weight:700;color:var(--navy);margin-bottom:20px;padding-bottom:14px;border-bottom:1px solid var(--border);}
+.health-item{display:flex;flex-direction:column;gap:4px;padding:12px 0;border-bottom:1px solid var(--light-bg);}
+.health-item:last-child{border-bottom:none;}
+.health-item strong{font-size:14px;color:var(--navy);}
+.health-item span{font-size:13px;color:var(--text-mid);}
+/* FEATURES */
+.features-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;max-width:1100px;margin:0 auto;}
+.feat-card{border-radius:16px;border:1px solid var(--border);padding:26px;box-shadow:var(--shadow);transition:transform .2s,box-shadow .2s;}
+.feat-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg);}
+.feat-num{font-size:11px;color:var(--text-light);font-weight:600;letter-spacing:.1em;margin-bottom:10px;}
+.feat-card h3{font-size:16px;font-weight:700;color:var(--navy);margin-bottom:8px;}
+.feat-card p{font-size:13px;color:var(--text-mid);line-height:1.7;}
+/* RACES */
+.races-bg{background:var(--light-bg);}
+.races-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;max-width:1100px;margin:0 auto 40px;}
+.race-card{background:#fff;border-radius:14px;border:1px solid var(--border);padding:24px;box-shadow:var(--shadow);}
+.race-card h3{font-size:15px;font-weight:700;color:var(--navy);margin-bottom:8px;}
+.race-card p{font-size:13px;color:var(--text-mid);line-height:1.7;}
+.rewards-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;max-width:900px;margin:0 auto 32px;}
+.reward-item{background:#fff;border-radius:12px;border:1px solid var(--border);padding:18px;text-align:center;box-shadow:var(--shadow);}
+.reward-item h4{font-size:13px;font-weight:700;color:var(--navy);margin-bottom:6px;}
+.reward-item p{font-size:12px;color:var(--text-mid);line-height:1.6;}
+.ai-notice{max-width:700px;margin:0 auto;background:rgba(26,58,92,.04);border:1px solid var(--border);border-radius:12px;padding:18px 28px;font-size:13.5px;color:var(--text-mid);text-align:center;line-height:1.8;}
+.ai-notice strong{color:var(--navy);}
+/* PRICING */
+.pricing-grid{display:grid;grid-template-columns:1fr 1fr;gap:28px;max-width:760px;margin:0 auto;}
+.price-card{border-radius:16px;border:1.5px solid var(--border);padding:32px;box-shadow:var(--shadow);}
+.price-card.featured{border-color:var(--teal);background:rgba(26,188,156,.03);}
+.price-badge{display:inline-block;font-size:11px;font-weight:700;color:#fff;background:var(--teal);padding:3px 10px;border-radius:4px;margin-bottom:16px;}
+.price-card h3{font-size:20px;font-weight:700;color:var(--navy);margin-bottom:8px;}
+.price-card .price-sub{font-size:13px;color:var(--text-mid);margin-bottom:24px;}
+.price-card ul{list-style:none;}
+.price-card ul li{font-size:13.5px;color:var(--text-mid);padding:6px 0;display:flex;align-items:flex-start;gap:10px;border-bottom:1px solid var(--light-bg);}
+.price-card ul li:last-child{border-bottom:none;}
+.price-card ul li::before{content:'✓';color:var(--teal);font-weight:700;flex-shrink:0;}
+/* TECH */
+.tech-bg{background:var(--light-bg);}
+.tech-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;max-width:1000px;margin:0 auto;}
+.tech-card{background:#fff;border-radius:14px;border:1px solid var(--border);padding:28px;box-shadow:var(--shadow);}
+.tech-card h3{font-size:16px;font-weight:700;color:var(--navy);margin-bottom:16px;padding-bottom:12px;border-bottom:2px solid var(--teal);}
+.tech-card ul{list-style:none;}
+.tech-card ul li{font-size:13.5px;color:var(--text-mid);padding:6px 0;display:flex;align-items:flex-start;gap:8px;}
+.tech-card ul li::before{content:'·';color:var(--teal);font-weight:700;flex-shrink:0;}
+/* SCENARIOS */
+.scenarios-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;max-width:1100px;margin:0 auto;}
+.scenario-card{border-radius:14px;border:1px solid var(--border);padding:24px;box-shadow:var(--shadow);transition:transform .2s,box-shadow .2s;}
+.scenario-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg);}
+.scenario-num{font-size:11px;color:var(--text-light);font-weight:600;letter-spacing:.1em;margin-bottom:10px;}
+.scenario-card h3{font-size:15px;font-weight:700;color:var(--navy);margin-bottom:8px;}
+.scenario-card p{font-size:13px;color:var(--text-mid);line-height:1.7;}
+/* FOOTER */
+footer{background:#0958d9;color:#a8d0ff;padding:48px 48px 32px;}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:40px;max-width:1100px;margin:0 auto 40px;}
+.footer-brand{display:flex;align-items:center;gap:10px;margin-bottom:14px;}
+.footer-brand img{width:36px;height:36px;border-radius:8px;}
+.footer-brand-text strong{color:#fff;font-size:15px;display:block;}
+.footer-brand-text span{font-size:11px;color:#7ab8f5;}
+.footer-desc{font-size:13px;line-height:1.8;color:#90c0f0;}
+footer h4{color:#fff;font-size:13px;font-weight:600;margin-bottom:14px;}
+footer a{display:block;color:#90c0f0;font-size:13px;text-decoration:none;margin-bottom:8px;transition:color .2s;}
+footer a:hover{color:#c8e4ff;}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.12);padding-top:24px;font-size:12px;color:#6098d8;max-width:1100px;margin:0 auto;}
+
+/* ===== MOBILE RESPONSIVE ===== */
+@media(max-width:768px){
+  /* NAV */
+  .nav-inner{padding:0 16px;}
+  .nav-links{display:none;}
+
+  /* HERO */
+  .hero{padding:48px 0 40px;}
+  .hero-inner{flex-direction:column;padding:0 20px;gap:32px;align-items:flex-start;}
+  .hero::after{display:none;}
+  .hero-title{font-size:28px;}
+  .hero-left{max-width:100%;}
+  .hero-desc{font-size:14px;max-width:100%;}
+  .hero-card{max-width:100%;margin-left:0;width:100%;}
+  .card-stat-num{font-size:18px;}
+
+  /* SECTIONS */
+  section{padding:48px 20px;}
+  .section-title{font-size:24px;}
+  .section-desc{font-size:14px;margin-bottom:36px;}
+
+  /* GRIDS → single column */
+  .values-grid{grid-template-columns:1fr 1fr;gap:14px;}
+  .why-grid{grid-template-columns:1fr;}
+  .health-grid{grid-template-columns:1fr;}
+  .features-grid{grid-template-columns:1fr 1fr;gap:14px;}
+  .races-grid{grid-template-columns:1fr;}
+  .rewards-grid{grid-template-columns:1fr 1fr;gap:12px;}
+  .pricing-grid{grid-template-columns:1fr;}
+  .tech-grid{grid-template-columns:1fr;}
+  .scenarios-grid{grid-template-columns:1fr 1fr;gap:14px;}
+
+  /* FOOTER */
+  footer{padding:36px 20px 24px;}
+  .footer-grid{grid-template-columns:1fr 1fr;gap:28px;}
+  .footer-grid > div:first-child{grid-column:1/-1;}
+}
+
+@media(max-width:480px){
+  .values-grid{grid-template-columns:1fr;}
+  .features-grid{grid-template-columns:1fr;}
+  .scenarios-grid{grid-template-columns:1fr;}
+  .rewards-grid{grid-template-columns:1fr 1fr;}
+  .footer-grid{grid-template-columns:1fr;}
+  .hero-btns{flex-direction:column;}
+  .btn-primary,.btn-ghost{justify-content:center;}
+  .card-grid{grid-template-columns:1fr 1fr;}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <a class="nav-logo" href="hkb-website.html">
+      <img src="hkb-top-icon.svg" alt="HKB365" style="background: transparent;">
+      <div class="nav-logo-text">
+        <strong>HKB365</strong>
+        <span>香港健康促進平台 · Standard Chartered</span>
+      </div>
+    </a>
+    <div class="nav-links">
+      <a href="hkb-website.html" class="active">關於HKB</a>
+      <a href="hkb-mobileapp.html">全民運動</a>
+      <a href="hkb-365.html">全民365運動會</a>
+      <a href="hkb-news.html">新聞動態</a>
+      <a href="hkb-contact.html">聯絡我們</a>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-inner">
+  <div class="hero-left">
+    <div class="hero-label">Hong Kong Health Promotion Platform</div>
+    <h1 class="hero-title">香港健康促進平台<br><span>全民365</span>健康線上運動會</h1>
+    <p class="hero-desc">全新Web3.0健康運動模式，讓每一步都產生價值。透過創新科技將健康行為轉化為可持續價值，打造高質量健康生活。</p>
+    <div class="hero-tags">
+      <span class="hero-tag">運動賺獎勵</span>
+      <span class="hero-tag">區塊鏈驗證</span>
+      <span class="hero-tag">AI防作弊</span>
+      <span class="hero-tag">數據驅動</span>
+    </div>
+    <div class="hero-btns">
+      <a href="#download" class="btn-primary">敬請期待 →</a>
+      <a href="#about" class="btn-ghost">了解更多 ↓</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-card">
+      <div class="card-header">
+        <div class="card-live">實時賽事總覽</div>
+        <div class="card-title-sm">全民365運動數據看板</div>
+      </div>
+      <div class="card-grid">
+        <div class="card-stat">
+          <div class="card-stat-num">126,831</div>
+          <div class="card-stat-bar"><span></span></div>
+          <div class="card-stat-label">累計參與總人次 · 平台活躍參與者</div>
+        </div>
+        <div class="card-stat">
+          <div class="card-stat-num">2,809</div>
+          <div class="card-stat-bar"><span style="width:40%"></span></div>
+          <div class="card-stat-label">本週報名人數 · 最新一週新增參與</div>
+        </div>
+        <div class="card-stat">
+          <div class="card-stat-num">56,078,245</div>
+          <div class="card-stat-bar"><span style="width:85%"></span></div>
+          <div class="card-stat-label">累計總步數 · 轉化為健康資產的每一步</div>
+        </div>
+        <div class="card-stat">
+          <div class="card-stat-num">360</div>
+          <div class="card-stat-bar"><span style="width:98%"></span></div>
+          <div class="card-stat-label">全年無休 · 天 · 全年開放，隨時加入</div>
+        </div>
+      </div>
+      <div class="card-tags">
+        <div class="card-tag-row">步數、卡路里、距離與獎勵一站式管理</div>
+        <div class="card-tag-row">由AI防作弊系統護航，確保每項數據公平可信</div>
+      </div>
+      <div class="card-badge">你的日常步數，將被轉化為 <strong>健康資產</strong> 及 <strong>HKB積分</strong>，享有專屬健康與財富禮遇。</div>
+    </div>
+  </div>
+  </div>
+</div>
+
+<!-- ABOUT / VALUES -->
+<section class="values-bg" id="about">
+  <p class="section-label">關於 HKB</p>
+  <h2 class="section-title">健康與快樂，<br>是人生最珍貴的財富</h2>
+  <p class="section-desc">香港健康促進平台HKB致力於推動全民運動文化，透過創新科技將健康行為轉化為可持續價值，建立「365天全天候激勵系統」。</p>
+  <div class="values-grid">
+    <div class="value-card">
+      <div class="value-icon">🎯</div>
+      <h3>激勵為本</h3>
+      <p>將運動動能轉化為可量化獎勵，讓每一步都有回報。</p>
+    </div>
+    <div class="value-card">
+      <div class="value-icon">⚙️</div>
+      <h3>科技賦能</h3>
+      <p>結合Web3.0與AI技術，提供公平透明的運動環境。</p>
+    </div>
+    <div class="value-card">
+      <div class="value-icon">🌏</div>
+      <h3>全民參與</h3>
+      <p>打破時間、空間限制，人人皆可參與的運動體驗。</p>
+    </div>
+    <div class="value-card">
+      <div class="value-icon">📊</div>
+      <h3>數據驅動</h3>
+      <p>科學化追蹤個人健康進程，提供可視化分析報表。</p>
+    </div>
+  </div>
+  <div class="platform-tags">
+    <span class="platform-tag">365天全天候激勵</span>
+    <span class="platform-tag">Web3區塊鏈認證</span>
+    <span class="platform-tag">AI智能防弊系統</span>
+    <span class="platform-tag">ESG健康證書發放</span>
+  </div>
+</section>
+
+<!-- WHY HKB -->
+<section>
+  <p class="section-label">平台核心優勢</p>
+  <h2 class="section-title">為什麼選擇 HKB？</h2>
+  <p class="section-desc">首創「運動證明」概念，將您的日常活動轉化為區塊鏈上的可驗證健康資產。</p>
+  <div class="why-grid">
+    <div class="why-card">
+      <div class="why-num">01</div>
+      <h3>Web3.0健康運動新模式</h3>
+      <p>HKB首創「運動證明」概念，將您的日常活動轉化為區塊鏈上的可驗證健康資產。健康的身體本身就是最高價值的數字資產。</p>
+    </div>
+    <div class="why-card">
+      <div class="why-num">02</div>
+      <h3>一站式健康管理</h3>
+      <p>只需一個APP，即可完成全方位健康管理：</p>
+      <ul>
+        <li>即時監測步數、卡路里消耗、運動時長</li>
+        <li>自動將運動數據轉換為獎勵代幣</li>
+        <li>無縫同步各類穿戴設備數據</li>
+        <li>隨時隨地開始運動挑戰</li>
+      </ul>
+    </div>
+    <div class="why-card">
+      <div class="why-num">03</div>
+      <h3>雙重防弊機制</h3>
+      <p style="margin-bottom:10px;font-size:13.5px;color:var(--text-mid);">公開防作弊 + AI隱形防作弊，雙重保障公平競賽。</p>
+      <ul>
+        <li>實時運動軌跡驗證</li>
+        <li>數據異常自動檢測</li>
+        <li>機器學習行為模式分析</li>
+        <li>設備傳感器關聯性驗證</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- HEALTH DATA -->
+<section class="health-bg">
+  <p class="section-label">科學化運動監測</p>
+  <h2 class="section-title">全面掌握你的健康數據</h2>
+  <p class="section-desc">活動前後生理監測與即時運動數據追蹤，科學化管理您的運動表現。</p>
+  <div class="health-grid">
+    <div class="health-card">
+      <h3>活動前後生理監測</h3>
+      <div class="health-item"><strong>體重與體脂追蹤</strong><span>記錄身體組成變化趨勢</span></div>
+      <div class="health-item"><strong>身體年齡評估</strong><span>量化健康改善效果</span></div>
+      <div class="health-item"><strong>可視化報表</strong><span>提供專業數據圖表與對比分析</span></div>
+    </div>
+    <div class="health-card">
+      <h3>即時運動生理數據</h3>
+      <div class="health-item"><strong>心率監測</strong><span>運動強度科學化管理</span></div>
+      <div class="health-item"><strong>血壓記錄</strong><span>活動前後心血管反應分析</span></div>
+      <div class="health-item"><strong>恢復指標</strong><span>智能建議最佳休息與訓練節奏</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section>
+  <p class="section-label">功能特色</p>
+  <h2 class="section-title">一個APP，開啟健康增值之旅</h2>
+  <p class="section-desc">記錄、轉化、獎勵 — 三步將您的日常運動轉化為可見的價值回報。</p>
+  <div class="features-grid">
+    <div class="feat-card"><div class="feat-num">01</div><h3>運動賺獎勵</h3><p>連接設備，自動記錄步數與心率。通過智能合約，將運動量公平轉化為HKB代幣。</p></div>
+    <div class="feat-card"><div class="feat-num">02</div><h3>全民365動起來</h3><p>每天只需2000步，週週比賽週週送獎勵。個人/團體排行榜，讓運動永不落幕。</p></div>
+    <div class="feat-card"><div class="feat-num">03</div><h3>自主訓練模式</h3><p>記錄軌跡、距離、時間和配速。隨時訓練輕鬆不受限，無縫同步穿戴設備。</p></div>
+    <div class="feat-card"><div class="feat-num">04</div><h3>揪團運動</h3><p>邀請好友動起來，7天運動挑戰步數登頂。企業團體健康競賽，凝聚向心力。</p></div>
+    <div class="feat-card"><div class="feat-num">05</div><h3>線上運動會競賽</h3><p>不受時空限制的運動賽事，即時排名、多元賽制、豐富獎品與成就勳章系統。</p></div>
+    <div class="feat-card"><div class="feat-num">06</div><h3>月運動評估報告</h3><p>了解你的運動成效，科學化監測系統提供專業數據圖表與對比分析。</p></div>
+  </div>
+</section>
+
+<!-- RACES -->
+<section class="races-bg">
+  <p class="section-label">全民365運動會</p>
+  <h2 class="section-title">你的每一步都算「數」</h2>
+  <p class="section-desc">每天都是賽場。實時數據跳動，豐厚獎勵兌現，加入全年無休的健康挑戰。</p>
+  <div class="races-grid">
+    <div class="race-card"><h3>每日 / 每週挑戰</h3><p>低門檻保底獎勵。個人/團體步數排行榜，養成規律運動習慣，輕鬆賺取日常獎勵。</p></div>
+    <div class="race-card"><h3>主題聯賽</h3><p>主題式限時挑戰（節日、公益主題）、跨區域虛擬競賽，結合NFT勳章。</p></div>
+    <div class="race-card"><h3>線下聯動賽</h3><p>合作場館定向挑戰、社區健康促進活動、企業團體健康競賽，線上線下無縫融合。</p></div>
+  </div>
+  <div class="rewards-grid">
+    <div class="reward-item"><h4>基礎代幣獎勵</h4><p>按步數自動計算</p></div>
+    <div class="reward-item"><h4>成就勳章系統</h4><p>解鎖特殊健康成就</p></div>
+    <div class="reward-item"><h4>排行榜獎金池</h4><p>頂尖運動者額外獎勵</p></div>
+    <div class="reward-item"><h4>合作商家兌換</h4><p>代幣兌換商品與服務</p></div>
+  </div>
+  <div class="ai-notice">所有賽事均受 <strong>AI防作弊系統</strong> 保護，結合實時運動軌跡驗證、機器學習行為分析與設備傳感器關聯性驗證，確保公平公正。</div>
+</section>
+
+<!-- PRICING -->
+<section>
+  <p class="section-label">會員方案</p>
+  <h2 class="section-title">選擇適合你的方案</h2>
+  <p class="section-desc">從免費基礎版開始，隨時升級獲得更完整的健康管理體驗。</p>
+  <div class="pricing-grid">
+    <div class="price-card">
+      <h3>免費基礎版</h3>
+      <p class="price-sub">零成本開始你的健康之旅</p>
+      <ul>
+        <li>每日基礎步數挑戰</li>
+        <li>每週個人數據報表</li>
+        <li>有限人數的公開賽事參與</li>
+        <li>完賽電子證書</li>
+        <li>部分廣告支持體驗</li>
+        <li>基礎生理數據記錄（3項）</li>
+      </ul>
+    </div>
+    <div class="price-card featured">
+      <div class="price-badge">推薦</div>
+      <h3>HKB Pro 進階版</h3>
+      <p class="price-sub">解鎖完整健康管理功能</p>
+      <ul>
+        <li><strong>無限制</strong>參與所有賽事</li>
+        <li><strong>零廣告</strong>干擾體驗</li>
+        <li>完整數據分析報告（每週/每月/每年）</li>
+        <li><strong>無限</strong>生理數據記錄項目</li>
+        <li>優先參與線下獨家活動</li>
+        <li><strong>ESG健康證書</strong>與個人健康評估報告</li>
+        <li>企業健康管理方案（可加購）</li>
+        <li>專屬客服與健康諮詢服務</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- TECH -->
+<section class="tech-bg">
+  <p class="section-label">技術特色</p>
+  <h2 class="section-title">前沿科技驅動健康未來</h2>
+  <p class="section-desc">融合Web3.0、AI與大數據，打造安全、透明、智能的健康運動生態。</p>
+  <div class="tech-grid">
+    <div class="tech-card">
+      <h3>Web3.0 整合</h3>
+      <ul>
+        <li>去中心化健康數據存儲</li>
+        <li>透明可驗證的獎勵分配</li>
+        <li>個人健康數據主權歸屬用戶</li>
+      </ul>
+    </div>
+    <div class="tech-card">
+      <h3>AI 智能輔助</h3>
+      <ul>
+        <li>個性化運動計劃生成</li>
+        <li>智能防作弊即時監測</li>
+        <li>健康風險預警提示</li>
+      </ul>
+    </div>
+    <div class="tech-card">
+      <h3>數據可視化</h3>
+      <ul>
+        <li>互動式健康儀表板</li>
+        <li>趨勢分析與改善建議</li>
+        <li>社交分享（可選）健康成就</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- SCENARIOS -->
+<section>
+  <p class="section-label">合作與應用場景</p>
+  <h2 class="section-title">多元場景，靈活應用</h2>
+  <p class="section-desc">從企業到學校，從醫療到社區，HKB為不同場景提供專屬健康解決方案。</p>
+  <div class="scenarios-grid">
+    <div class="scenario-card"><div class="scenario-num">01</div><h3>企業健康計劃</h3><p>團體健康挑戰賽、員工健康數據管理、企業ESG健康報告。</p></div>
+    <div class="scenario-card"><div class="scenario-num">02</div><h3>醫療機構合作</h3><p>患者康復訓練追蹤、慢性病運動管理方案。</p></div>
+    <div class="scenario-card"><div class="scenario-num">03</div><h3>政府與社區</h3><p>地區健康促進計劃、大規模全民健康活動技術支持。</p></div>
+    <div class="scenario-card"><div class="scenario-num">04</div><h3>教育機構</h3><p>學校體育課程延伸工具，培養青少年運動習慣。</p></div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-grid">
+    <div>
+      <div class="footer-brand">
+        <img src="hkb-footer-logo.svg" alt="HKB365" style="background: transparent;">
+        <div class="footer-brand-text"><strong>HKB365</strong><span>香港健康促進平台</span></div>
+      </div>
+      <p class="footer-desc">香港健康促進平台HKB致力於推動全民運動文化，透過創新科技將健康行為轉化為可持續價值。</p>
+    </div>
+    <div>
+      <h4>連結</h4>
+      <a href="hkb-website.html">關於HKB</a>
+      <a href="hkb-mobileapp.html">全民運動</a>
+      <a href="hkb-365.html">全民365運動會</a>
+      <a href="hkb-news.html">新聞動態</a>
+    </div>
+    <div>
+      <h4>聯絡我們</h4>
+      <a href="hkb-contact.html">商務合作</a>
+      <a href="hkb-contact.html">用戶支持</a>
+      <a href="hkb-contact.html">媒體詢問</a>
+    </div>
+    <div>
+      <h4>關注我們</h4>
+      <a href="#">Facebook @HKBPlatform</a>
+      <a href="#">Instagram @hkb_hk</a>
+      <a href="#">香港健康促進平台HKB</a>
+    </div>
+  </div>
+  <div class="footer-bottom">© 2026 HKB Platform. All Rights Reserved. · HKB平台旨在鼓勵健康生活方式，所有運動建議應根據個人身體狀況調整。如有健康疑慮，請諮詢專業醫療人員。平台代幣為獎勵機制的一部分，不具有法定貨幣性質，其價值可能波動。</div>
+</footer>
+</body>
+</html>

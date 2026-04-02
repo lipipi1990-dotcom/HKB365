@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 36 36">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#1677ff"/>
+      <stop offset="100%" style="stop-color:#4CD964"/>
+    </linearGradient>
+  </defs>
+  <!-- 圆角背景 -->
+  <rect width="36" height="36" rx="8" ry="8" fill="url(#bgGrad)"/>
+  <!-- 外圆弧（缺口在右上角，留给$徽章） -->
+  <path d="M 19.5 5.5 A 13 13 0 1 0 28 14.5" fill="none" stroke="white" stroke-width="1.8" stroke-linecap="round"/>
+  <!-- 内圆弧（装饰弧，左下方） -->
+  <path d="M 8 20 A 9 9 0 0 0 19 28" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="1.4" stroke-linecap="round"/>
+  <!-- H 字母 -->
+  <text x="17.5" y="23.5" text-anchor="middle" font-family="Arial Black, sans-serif" font-weight="900" font-size="13" fill="white">H</text>
+  <!-- $ 徽章背景 -->
+  <circle cx="27" cy="9" r="5.5" fill="white"/>
+  <!-- $ 符号 -->
+  <text x="27" y="12.2" text-anchor="middle" font-family="Arial, sans-serif" font-weight="800" font-size="7.5" fill="#2ECC40">$</text>
+</svg>
